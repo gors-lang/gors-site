@@ -12,11 +12,11 @@
 
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="hero-grid" aria-hidden="true"></div>
-    <div class="hero-atmosphere" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
     <div class="shell hero-layout">
       <div class="hero-copy">
-        <a class="release" [href]="release"><span aria-hidden="true"></span> v1.0.0-alpha.4</a>
+        <a class="release" [href]="release"><span class="release-dot" aria-hidden="true"></span> v1.0.0-alpha.4</a>
         <h1 id="hero-title">Write GoRs.<br><em>Build native.</em></h1>
         <p>Go-inspired syntax, Rust-inspired ownership, and a compiler written in GoRs that rebuilds itself through C23.</p>
         <div class="hero-actions flex flex-wrap gap-3">
@@ -28,19 +28,40 @@
       <figure class="editor" id="examples" aria-label="GoRs code examples">
         @let example = examples[selected()];
         <div class="editor-bar flex items-center justify-between">
-          <div class="flex items-center gap-3"><span class="file-symbol" aria-hidden="true">⌘</span><span>{{ example.name }}</span></div>
+          <div class="flex items-center gap-3">
+            <span class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>{{ example.name }}</span>
+          </div>
           <div class="editor-actions flex gap-2">
             <a class="text-button" [href]="example.download" [attr.download]="example.name" [attr.aria-label]="'Download ' + example.name">.gors</a>
             <button class="text-button" type="button" (click)="copy(example.source, 'code')">{{ copyStatus() === 'code' ? 'Copied' : 'Copy code' }}</button>
           </div>
         </div>
-        <div class="editor-tabs flex" role="group" aria-label="Choose an example">
-          @for (item of examples; track item.name; let index = $index) {
-            <button type="button" [attr.aria-pressed]="selected() === index" (click)="selected.set(index)">{{ item.label }}</button>
-          }
+        <div class="editor-tabs-wrap">
+          <div class="editor-tabs" role="group" aria-label="Choose an example">
+            @for (item of examples; track item.name; let index = $index) {
+              <button type="button" [attr.aria-pressed]="selected() === index" (click)="selected.set(index)">{{ item.label }}</button>
+            }
+          </div>
         </div>
         <pre tabindex="0" [attr.aria-label]="example.name"><code>@for (line of example.lines; track $index) {<span class="code-line"><span class="line-number" aria-hidden="true">{{ $index + 1 }}</span>@for (token of line; track $index) {<span [class.syntax]="$index % 2 === 1" [class.literal]="$index % 2 === 1 && (token.startsWith('&quot;') || '0123456789'.includes(token[0]))">{{ token }}</span>}</span>}</code></pre>
-        <figcaption><span class="terminal-symbol" aria-hidden="true">›_</span> Expected output <code>{{ example.output }}</code></figcaption>
+        <figcaption>
+          <div class="editor-output"><span class="terminal-symbol" aria-hidden="true">›_</span> Expected output <code>{{ example.output }}</code></div>
+          <details class="example-tools">
+            <summary>Run locally or share</summary>
+            <p>Save the <code>.gors</code> file beside your GoRs executable. Run it with the command for your platform.</p>
+            <div class="platforms flex gap-2" role="group" aria-label="Platform for example command">
+              @for (item of platforms; track item.name; let index = $index) {
+                <button type="button" [attr.aria-pressed]="platformIndex() === index" (click)="platformIndex.set(index)">{{ item.name }}</button>
+              }
+            </div>
+            <div class="command">
+              <code>{{ runCommand(example.name) }}</code>
+              <button type="button" class="text-button" (click)="copy(runCommand(example.name), 'example-command')">{{ copyStatus() === 'example-command' ? 'Copied' : 'Copy' }}</button>
+            </div>
+            <button type="button" class="text-button" (click)="copy(exampleLink(example.slug), 'link')">{{ copyStatus() === 'link' ? 'Copied' : 'Copy link to example' }}</button>
+          </details>
+        </figcaption>
       </figure>
     </div>
   </section>
@@ -98,13 +119,15 @@
             <button type="button" [attr.aria-pressed]="platformIndex() === index" (click)="platformIndex.set(index)">{{ item.name }}</button>
           }
         </div>
-        <div class="command"><code>{{ platform.command }}</code><button type="button" class="text-button" (click)="copy(platform.command, 'command')">{{ copyStatus() === 'command' ? 'Copied' : 'Copy' }}</button></div>
-        <a class="button primary download" [href]="repository + '/releases/download/v1.0.0-alpha.4/gors-1.0.0-alpha.4-' + platform.file">Download for {{ platform.name }} x64</a>
-        <a class="release-notes" [href]="release">Release notes</a>
+        <div class="command"><code>{{ runCommand('examples/hello.gors') }}</code><button type="button" class="text-button" (click)="copy(runCommand('examples/hello.gors'), 'command')">{{ copyStatus() === 'command' ? 'Copied' : 'Copy' }}</button></div>
+        <div class="start-actions">
+          <a class="button download" [href]="repository + '/releases/download/v1.0.0-alpha.4/gors-1.0.0-alpha.4-' + platform.file">Download for {{ platform.name }} x64</a>
+          <a class="release-notes" [href]="release">Release notes</a>
+        </div>
       </div>
     </div>
   </section>
-  <p class="sr-only" role="status">{{ copyStatus() === 'code' || copyStatus() === 'command' ? 'Copied to clipboard.' : copyStatus() }}</p>
+  <p class="sr-only" role="status">{{ copyStatus() ? (copyStatus().startsWith('Could not') ? copyStatus() : 'Copied to clipboard.') : '' }}</p>
 </main>
 
 <footer class="shell footer">

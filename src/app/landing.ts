@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, afterNextRender, computed, signal } from '@angular/core';
 
 const repository = 'https://github.com/gors-lang/Gors';
 const docsRoot = repository + '/blob/main/docs/';
@@ -14,6 +14,7 @@ const topics = [
 const examples = [
   {
     label: 'Borrowing',
+    slug: 'borrowing',
     name: 'point.gors',
     output: '25',
     source: `struct Point {
@@ -32,6 +33,7 @@ fn main() {
   },
   {
     label: 'Results',
+    slug: 'results',
     name: 'result.gors',
     output: 'empty input',
     source: `fn parse(input: string) -> Result<int, string> {
@@ -50,6 +52,7 @@ fn main() {
   },
   {
     label: 'Slices',
+    slug: 'slices',
     name: 'slices.gors',
     output: '6',
     source: `fn main() {
@@ -90,15 +93,36 @@ export class Landing implements OnDestroy {
     });
   });
   protected readonly examples = examples;
-  protected readonly selected = signal(0);
+  protected readonly selected = signal(Math.max(0, examples.findIndex(
+    example => example.slug === new URL(location.href).searchParams.get('example'),
+  )));
   protected readonly copyStatus = signal('');
   private resetStatus?: ReturnType<typeof setTimeout>;
 
   protected readonly platforms = [
-    { name: 'Linux', file: 'linux-amd64.tar.gz', command: './gors run examples/hello.gors --backend c' },
-    { name: 'Windows', file: 'windows-amd64.zip', command: '.\\gors.exe run examples/hello.gors --backend c' },
+    { name: 'Linux', file: 'linux-amd64.tar.gz', compiler: './gors' },
+    { name: 'Windows', file: 'windows-amd64.zip', compiler: '.\\gors.exe' },
   ];
   protected readonly platformIndex = signal(0);
+
+  constructor() {
+    afterNextRender(() => {
+      if (location.hash === '#examples') {
+        document.getElementById('examples')?.scrollIntoView({ behavior: 'instant' });
+      }
+    });
+  }
+
+  protected exampleLink(slug: string) {
+    const url = new URL(location.href);
+    url.searchParams.set('example', slug);
+    url.hash = 'examples';
+    return url.href;
+  }
+
+  protected runCommand(file: string) {
+    return this.platforms[this.platformIndex()].compiler + ' run ' + file + ' --backend c';
+  }
 
   protected async copy(text: string, target: string) {
     clearTimeout(this.resetStatus);
