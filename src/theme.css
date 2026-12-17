@@ -97,10 +97,11 @@ code, pre {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(245, 245, 247, 0.72);
-  backdrop-filter: saturate(180%) blur(22px);
-  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  background: rgba(245, 245, 247, 0.85);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
   border-bottom: 1px solid var(--border);
+  transform: translateZ(0);
 }
 
 .nav-bar {
@@ -173,9 +174,7 @@ nav a:hover {
   z-index: -1;
   pointer-events: none;
   border-radius: 9999px;
-  filter: blur(70px);
   opacity: 0.65;
-  animation: floatOrb 12s ease-in-out infinite alternate;
 }
 
 .hero-orb-1 {
@@ -212,9 +211,7 @@ nav a:hover {
   gap: 0.55rem;
   padding: 0.4rem 0.9rem;
   border-radius: 9999px;
-  background: var(--surface-glass-strong);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--surface);
   border: 1px solid var(--border);
   color: var(--ink);
   font: 500 0.8rem var(--mono);
@@ -291,9 +288,7 @@ h1 em {
 }
 
 .secondary {
-  background: var(--surface-glass-strong);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--surface);
   color: var(--ink-strong);
   border: 1px solid var(--border);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
@@ -311,9 +306,7 @@ h1 em {
   margin: 0;
   overflow: hidden;
   border-radius: 1.65rem;
-  background: rgba(24, 24, 26, 0.92);
-  backdrop-filter: saturate(180%) blur(28px);
-  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  background: #1c1c1e;
   border: 1px solid var(--dark-border);
   box-shadow:
     0 32px 70px rgba(0, 0, 0, 0.22),
@@ -498,9 +491,7 @@ h2 em {
 .features article {
   position: relative;
   overflow: hidden;
-  background: var(--surface-glass-strong);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: var(--surface);
   padding: 1.85rem;
   border: 1px solid var(--border);
   border-radius: 1.75rem;
@@ -576,9 +567,7 @@ h2 em {
   border: 1px solid var(--border);
   border-radius: 1.15rem;
   padding: 0.95rem 1.25rem;
-  background: var(--surface-glass-strong);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: var(--surface);
   color: var(--ink-strong);
   font-size: 1rem;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
@@ -610,9 +599,7 @@ h2 em {
   border: 1px solid var(--border);
   border-radius: 1.35rem;
   padding: 1.1rem 1.25rem;
-  background: var(--surface-glass-strong);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--surface);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
 }
 
